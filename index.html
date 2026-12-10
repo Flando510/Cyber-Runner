@@ -345,13 +345,13 @@
         }
         #bottom-right-runner {
             position: fixed;
-            bottom: 10px;
+            top: 42px;
             right: 12px;
-            background: rgba(12, 8, 26, 0.88);
+            background: rgba(12, 8, 26, 0.85);
             border: 1px solid #00ffff;
             border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 12px;
+            padding: 5px 10px;
+            font-size: 11px;
             font-weight: bold;
             color: #39ff14;
             text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
@@ -408,77 +408,88 @@
             position: fixed;
             left: 0;
             right: 0;
-            bottom: 14px;
-            padding: 0 16px;
+            bottom: 18px;
+            padding: 0 22px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            z-index: 25;
+            z-index: 30;
             pointer-events: none;
             touch-action: none;
         }
         .touch-pad-group {
             display: flex;
-            gap: 12px;
+            gap: 14px;
             pointer-events: auto;
         }
         .touch-btn {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: rgba(14, 10, 30, 0.72);
-            border: 2px solid rgba(0, 255, 255, 0.65);
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: rgba(14, 10, 30, 0.82);
+            border: 2px solid rgba(0, 255, 255, 0.75);
             color: #00ffff;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 14px rgba(0, 255, 255, 0.25);
+            box-shadow: 0 0 16px rgba(0, 255, 255, 0.3);
             touch-action: none;
+            cursor: pointer;
         }
         .touch-btn.active {
-            background: rgba(255, 0, 127, 0.45);
+            background: rgba(255, 0, 127, 0.6);
             border-color: #ff007f;
             color: #ffffff;
             transform: scale(0.95);
         }
         #touch-jump {
-            width: 84px;
-            height: 64px;
-            font-size: 15px;
-            letter-spacing: 1px;
-            border-color: rgba(255, 0, 127, 0.8);
-            color: #ff66b2;
+            width: 112px;
+            height: 76px;
+            font-size: 17px;
+            letter-spacing: 1.5px;
+            border-radius: 20px;
+            border-width: 2.5px;
+            border-color: #ff007f;
+            background: rgba(45, 10, 38, 0.85);
+            color: #ff88c2;
+            pointer-events: auto;
         }
 
-        /* Geräte-Profile: Automatische Anpassung */
-        body.device-phone .touch-btn {
-            width: 58px;
-            height: 58px;
-            font-size: 20px;
-            border-radius: 14px;
-        }
-        body.device-phone #touch-jump {
-            width: 78px;
-            height: 58px;
-            font-size: 14px;
-        }
-        body.device-phone #hud {
-            font-size: 12px;
-            gap: 4px 10px;
+        /* Handy im Querformat (Landscape) */
+        @media (orientation: landscape) and (max-height: 520px) {
+            body.device-phone .touch-btn {
+                width: 64px;
+                height: 64px;
+                font-size: 22px;
+                border-radius: 16px;
+            }
+            body.device-phone #touch-jump {
+                width: 116px;
+                height: 72px;
+                font-size: 16px;
+            }
+            body.device-phone #touch-controls {
+                bottom: 14px;
+                padding: 0 24px;
+            }
+            body.device-phone #hud {
+                font-size: 12px;
+                top: 6px;
+            }
         }
 
         body.device-tablet .touch-btn {
-            width: 78px;
-            height: 78px;
+            width: 82px;
+            height: 82px;
             font-size: 26px;
             border-radius: 20px;
         }
         body.device-tablet #touch-jump {
-            width: 108px;
-            height: 78px;
-            font-size: 17px;
+            width: 124px;
+            height: 84px;
+            font-size: 18px;
         }
         body.device-tablet #hud {
             font-size: 18px;
@@ -496,7 +507,7 @@
             display: none !important;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 768px) and (orientation: portrait) {
             .device-grid,
             .selection-grid,
             .shop-grid,
@@ -531,22 +542,22 @@
         <div class="auth-modal-box">
             <h2>GERÄT & RUNNER WÄHLEN</h2>
             <p>
-                Wähle zuerst dein Gerät für automatische Anpassung und gib deinen Account-Namen ein.
+                Am besten Handy im <b>Querformat</b> halten! Wähle dein Gerät und gib deinen Account-Namen ein.
             </p>
 
             <div class="device-section-title">1. Gerät auswählen</div>
             <div class="device-grid" id="device-select-grid">
                 <div class="device-card" data-device="iphone">
-                    <h3>📱 Handy — iPhone</h3>
-                    <span>Kompakte Touch-Buttons, iOS-Touch-Optimierung & Auto-Kamera</span>
+                    <h3>📱 Handy — iPhone (Querformat)</h3>
+                    <span>Touch-Buttons links/rechts + großer JUMP rechts unten</span>
                 </div>
                 <div class="device-card" data-device="samsung">
-                    <h3>📱 Handy — Samsung / Android</h3>
-                    <span>Kompakte Touch-Buttons, Android-Touch & Auto-Kamera</span>
+                    <h3>📱 Handy — Samsung / Android (Querformat)</h3>
+                    <span>Touch-Buttons links/rechts + großer JUMP rechts unten</span>
                 </div>
                 <div class="device-card" data-device="tablet">
                     <h3>📲 Tablet</h3>
-                    <span>Größere Touch-Steuerung, übersichtliches HUD & Auto-Kamera</span>
+                    <span>Große Touch-Steuerung, übersichtliches HUD & Auto-Kamera</span>
                 </div>
                 <div class="device-card selected" data-device="pc">
                     <h3>💻 PC / Laptop</h3>
@@ -586,14 +597,14 @@
 
     <div id="how-to-play-screen" class="overlay hidden">
         <h1>WIE SPIELT MAN</h1>
-        <p style="margin-bottom: 10px;">Geräte-Anpassung, Auto-Kamera (kein Zurückrennen), Charaktere & Monster</p>
+        <p style="margin-bottom: 10px;">Querformat am Handy, Auto-Kamera (kein Zurückrennen), Charaktere & Monster</p>
 
         <div class="guide-grid">
             <div class="guide-card">
-                <h3>Kamera & Gerät</h3>
+                <h3>Kamera & Querformat</h3>
                 <ul>
+                    <li><b>Querformat:</b> Handy drehen – links <b>◀ / ▶</b>, rechts unten <b>JUMP</b>.</li>
                     <li><b>Auto-Kamera:</b> Die Kamera fährt langsam nach rechts – du kannst nicht mehr zurückrennen!</li>
-                    <li><b>Geräte-Modus:</b> iPhone, Samsung, Tablet oder PC/Laptop passen Steuerung & Layout automatisch an.</li>
                     <li><b>Sicherheit:</b> Bleib im Bild – wirst du links hinausgedrängt, kostet das Integrität.</li>
                 </ul>
             </div>
@@ -1034,6 +1045,7 @@ function setTouchControlsVisible(visible) {
         touchState.left = false;
         touchState.right = false;
         touchState.jump = false;
+        jumpBufferTimer = 0;
         document.querySelectorAll('.touch-btn').forEach(b => b.classList.remove('active'));
     }
 }
@@ -1169,6 +1181,9 @@ function resizeCanvas() {
     canvas.height = window.innerHeight;
 }
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => {
+    setTimeout(resizeCanvas, 80);
+});
 resizeCanvas();
 
 const textures = {};
@@ -1615,9 +1630,9 @@ function drawWorldBackground(ctx, designType, bgColor, camX, width, height) {
 }
 
 const CHARACTERS = {
-    runner: { speed: 2.2, jump: -12.0, name: 'Cyber Agent', powerLabel: 'BALANCE', unlocked: true },
-    hopper: { speed: 2.1, jump: -14.0, name: 'Glitch Hopper', powerLabel: 'HIGH-JUMP', unlocked: true },
-    speedster: { speed: 2.9, jump: -11.5, name: 'Neon Dash', powerLabel: 'TURBO-SPEED', unlocked: true },
+    runner: { speed: 2.2, jump: -12.2, name: 'Cyber Agent', powerLabel: 'BALANCE', unlocked: true },
+    hopper: { speed: 2.1, jump: -14.2, name: 'Glitch Hopper', powerLabel: 'HIGH-JUMP', unlocked: true },
+    speedster: { speed: 2.9, jump: -12.0, name: 'Neon Dash', powerLabel: 'TURBO-SPEED', unlocked: true },
     shadow: { speed: 2.35, jump: -15.2, name: 'Shadow Runner', powerLabel: 'ULTRA-LEAP', unlocked: false, cost: 15 },
     overclock: { speed: 3.3, jump: -13.0, name: 'Overclocked', powerLabel: 'OVERDRIVE', unlocked: false, cost: 25 },
     phantom: { speed: 2.4, jump: -12.6, name: 'Phase Phantom', powerLabel: 'PHASE-SHIELD', shield: true, unlocked: false, cost: 60 },
@@ -1659,7 +1674,7 @@ function createTutorialLevel() {
             { x: 1950, y: GROUND_Y - 40 }
         ],
         hints: [
-            { x: 120, y: 260, text: 'Steuerung nutzen & vorwärts laufen (kein Zurückrennen!)' },
+            { x: 120, y: 260, text: 'Querformat nutzen: Links ◀/▶, rechts JUMP!' },
             { x: 410, y: 260, text: 'Tutorial-Kristalle zählen NICHT für deinen Account!' },
             { x: 820, y: 260, text: 'Springe von OBEN auf Monster, um sie zu besiegen' },
             { x: 1240, y: 260, text: 'Bodenspikes & Hindernisse überspringen!' },
@@ -1861,6 +1876,7 @@ let cameraX = 0;
 let lives = 3;
 let keys = {};
 let touchState = { left: false, right: false, jump: false };
+let jumpBufferTimer = 0;
 let particles = [];
 let animTick = 0;
 
@@ -1870,6 +1886,9 @@ function bindTouchButton(btnId, stateKey) {
         e.preventDefault();
         initAudio();
         touchState[stateKey] = true;
+        if (stateKey === 'jump') {
+            jumpBufferTimer = 10;
+        }
         btn.classList.add('active');
     };
     const release = (e) => {
@@ -1878,10 +1897,14 @@ function bindTouchButton(btnId, stateKey) {
         btn.classList.remove('active');
     };
 
-    btn.addEventListener('pointerdown', press);
-    btn.addEventListener('pointerup', release);
-    btn.addEventListener('pointercancel', release);
-    btn.addEventListener('pointerleave', release);
+    btn.addEventListener('pointerdown', press, { passive: false });
+    btn.addEventListener('pointerup', release, { passive: false });
+    btn.addEventListener('pointercancel', release, { passive: false });
+    btn.addEventListener('pointerleave', release, { passive: false });
+
+    btn.addEventListener('touchstart', press, { passive: false });
+    btn.addEventListener('touchend', release, { passive: false });
+    btn.addEventListener('touchcancel', release, { passive: false });
 }
 
 bindTouchButton('touch-left', 'left');
@@ -2058,7 +2081,12 @@ function updateShopUI() {
     });
 }
 
-window.addEventListener('keydown', e => { keys[e.code] = true; });
+window.addEventListener('keydown', e => {
+    if (!keys[e.code] && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+        jumpBufferTimer = 10;
+    }
+    keys[e.code] = true;
+});
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
 function setupPlayerAndStage(stageData) {
@@ -2084,6 +2112,7 @@ function setupPlayerAndStage(stageData) {
     };
 
     cameraX = 0;
+    jumpBufferTimer = 0;
     particles = [];
     gameState = 'PLAYING';
 
@@ -2202,10 +2231,11 @@ function update() {
     animTick++;
 
     if (player.invulnerable > 0) player.invulnerable--;
+    if (jumpBufferTimer > 0) jumpBufferTimer--;
 
     const moveLeft = Boolean(keys['ArrowLeft'] || keys['KeyA'] || touchState.left);
     const moveRight = Boolean(keys['ArrowRight'] || keys['KeyD'] || touchState.right);
-    const jumpPressed = Boolean(keys['Space'] || keys['ArrowUp'] || keys['KeyW'] || touchState.jump);
+    const jumpHeld = Boolean(keys['Space'] || keys['ArrowUp'] || keys['KeyW'] || touchState.jump);
 
     if (moveLeft && !moveRight) {
         player.vx = -player.speed; player.facingRight = false; player.walkFrame++;
@@ -2217,8 +2247,11 @@ function update() {
         player.walkFrame = 0;
     }
 
-    if (jumpPressed && player.grounded) {
-        player.vy = player.jumpPower; player.grounded = false; playSound('jump');
+    if ((jumpBufferTimer > 0 || jumpHeld) && player.grounded) {
+        player.vy = player.jumpPower;
+        player.grounded = false;
+        jumpBufferTimer = 0;
+        playSound('jump');
     }
 
     player.vy += 0.55;
