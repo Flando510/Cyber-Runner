@@ -195,8 +195,11 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             margin-bottom: 16px;
-            max-width: 920px;
+            max-width: 960px;
             width: 100%;
+            max-height: 58dvh;
+            overflow-y: auto;
+            padding-right: 4px;
         }
         .shop-grid {
             display: grid;
@@ -658,7 +661,7 @@
             </div>
             <div class="card" data-char="speedster">
                 <h3 style="color:#ff007f;">Neon Dash</h3>
-                <span>Flotteres Lauftempo</span>
+                <span>Etwas flotteres Lauftempo</span>
                 <span class="power-tag">Turbo-Sprint</span>
             </div>
             <div class="card id-shadow locked" data-char="shadow" data-cost="15">
@@ -668,7 +671,7 @@
             </div>
             <div class="card id-overclock locked" data-char="overclock" data-cost="25">
                 <h3 style="color:#ffaa00;">Overclocked</h3>
-                <span>Hohes Speed-Tempo</span>
+                <span>Kontrolliertes Speed-Tempo</span>
                 <span class="power-tag">Overdrive • 25 Kristalle</span>
             </div>
             <div class="card id-phantom locked" data-char="phantom" data-cost="60">
@@ -688,8 +691,23 @@
             </div>
             <div class="card id-omega locked" data-char="omega" data-cost="180">
                 <h3 style="color:#ffd700;">Omega Sovereign</h3>
-                <span>Schild + Magnet + Top-Speed</span>
+                <span>Schild + Magnet + Gegner-Slow</span>
                 <span class="power-tag">Omega-Force • 180 Kristalle</span>
+            </div>
+            <div class="card id-pulse locked" data-char="pulse" data-cost="220">
+                <h3 style="color:#38bdf8;">Pulse Striker</h3>
+                <span>Schild + hoher Sprung + flottes Tempo</span>
+                <span class="power-tag">Pulse-Burst • 220 Kristalle</span>
+            </div>
+            <div class="card id-aegis locked" data-char="aegis" data-cost="260">
+                <h3 style="color:#fb7185;">Aegis Warden</h3>
+                <span>Schild + starker Gegner-Slow + Sprung</span>
+                <span class="power-tag">Aegis-Core • 260 Kristalle</span>
+            </div>
+            <div class="card id-nova locked" data-char="nova" data-cost="320">
+                <h3 style="color:#e879f9;">Nova Apex</h3>
+                <span>Schild + Magnet + Gegner-Slow + Top-Sprung</span>
+                <span class="power-tag">Nova-Ascension • 320 Kristalle</span>
             </div>
         </div>
 
@@ -711,7 +729,7 @@
             </div>
             <div class="card" id="buy-overclock" style="text-align: left;">
                 <h3 style="color:#ffaa00; font-size: 16px;">Overclocked</h3>
-                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower: Hohes Lauftempo für schnelle Runs.</p>
+                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower: Kontrolliertes Speed-Tempo für schnelle Runs.</p>
                 <span id="status-overclock" style="color: #ff007f; font-weight: bold;">Preis: 25 Kristalle</span>
             </div>
             <div class="card" id="buy-phantom" style="text-align: left;">
@@ -731,8 +749,23 @@
             </div>
             <div class="card" id="buy-omega" style="text-align: left;">
                 <h3 style="color:#ffd700; font-size: 16px;">Omega Sovereign</h3>
-                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower (Omega-Force): Schild + Magnet + Top-Speed & Sprung.</p>
+                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower (Omega-Force): Schild + Magnet + Gegner-Slow.</p>
                 <span id="status-omega" style="color: #ff007f; font-weight: bold;">Preis: 180 Kristalle</span>
+            </div>
+            <div class="card" id="buy-pulse" style="text-align: left;">
+                <h3 style="color:#38bdf8; font-size: 16px;">Pulse Striker</h3>
+                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower (Pulse-Burst): Schild + hoher Sprung + flottes Tempo.</p>
+                <span id="status-pulse" style="color: #ff007f; font-weight: bold;">Preis: 220 Kristalle</span>
+            </div>
+            <div class="card" id="buy-aegis" style="text-align: left;">
+                <h3 style="color:#fb7185; font-size: 16px;">Aegis Warden</h3>
+                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower (Aegis-Core): Schild + starker Gegner-Slow + hoher Sprung.</p>
+                <span id="status-aegis" style="color: #ff007f; font-weight: bold;">Preis: 260 Kristalle</span>
+            </div>
+            <div class="card" id="buy-nova" style="text-align: left;">
+                <h3 style="color:#e879f9; font-size: 16px;">Nova Apex</h3>
+                <p style="font-size: 12px; color: #ccc; margin: 5px 0;">Superpower (Nova-Ascension): Schild + Magnet + Gegner-Slow + Top-Sprung.</p>
+                <span id="status-nova" style="color: #ff007f; font-weight: bold;">Preis: 320 Kristalle</span>
             </div>
         </div>
 
@@ -778,28 +811,28 @@ const DEVICE_PROFILES = {
         label: 'Handy (iPhone)',
         bodyClass: 'device-phone',
         touchEnabled: true,
-        autoScrollSpeed: 1.05
+        autoScrollSpeed: 0.9
     },
     samsung: {
         id: 'samsung',
         label: 'Handy (Samsung)',
         bodyClass: 'device-phone',
         touchEnabled: true,
-        autoScrollSpeed: 1.05
+        autoScrollSpeed: 0.9
     },
     tablet: {
         id: 'tablet',
         label: 'Tablet',
         bodyClass: 'device-tablet',
         touchEnabled: true,
-        autoScrollSpeed: 1.15
+        autoScrollSpeed: 0.95
     },
     pc: {
         id: 'pc',
         label: 'PC / Laptop',
         bodyClass: 'device-pc',
         touchEnabled: false,
-        autoScrollSpeed: 1.25
+        autoScrollSpeed: 1.0
     }
 };
 
@@ -1393,6 +1426,9 @@ function drawPlayerSprite(ctx, x, y, w, h, charType, facingRight, walkFrame, has
     else if (charType === 'magnet') { primaryColor = '#ff33cc'; accentColor = '#00ffff'; }
     else if (charType === 'chrono') { primaryColor = '#66ff66'; accentColor = '#0099ff'; }
     else if (charType === 'omega') { primaryColor = '#ffd700'; accentColor = '#ff007f'; }
+    else if (charType === 'pulse') { primaryColor = '#38bdf8'; accentColor = '#00ffff'; }
+    else if (charType === 'aegis') { primaryColor = '#fb7185'; accentColor = '#ffd700'; }
+    else if (charType === 'nova') { primaryColor = '#e879f9'; accentColor = '#38bdf8'; }
 
     const hw = w / 2, hh = h / 2;
     ctx.fillStyle = primaryColor;
@@ -1579,15 +1615,18 @@ function drawWorldBackground(ctx, designType, bgColor, camX, width, height) {
 }
 
 const CHARACTERS = {
-    runner: { speed: 3.1, jump: -12.0, name: 'Cyber Agent', powerLabel: 'BALANCE', unlocked: true },
-    hopper: { speed: 2.9, jump: -14.0, name: 'Glitch Hopper', powerLabel: 'HIGH-JUMP', unlocked: true },
-    speedster: { speed: 4.3, jump: -11.5, name: 'Neon Dash', powerLabel: 'TURBO-SPEED', unlocked: true },
-    shadow: { speed: 3.4, jump: -15.2, name: 'Shadow Runner', powerLabel: 'ULTRA-LEAP', unlocked: false, cost: 15 },
-    overclock: { speed: 5.0, jump: -13.0, name: 'Overclocked', powerLabel: 'OVERDRIVE', unlocked: false, cost: 25 },
-    phantom: { speed: 3.5, jump: -12.6, name: 'Phase Phantom', powerLabel: 'PHASE-SHIELD', shield: true, unlocked: false, cost: 60 },
-    magnet: { speed: 3.6, jump: -12.8, name: 'Magnet Core', powerLabel: 'CRYSTAL-MAGNET', magnetRange: 210, unlocked: false, cost: 85 },
-    chrono: { speed: 3.7, jump: -14.4, name: 'Chrono Titan', powerLabel: 'CHRONO-SLOW', enemySlow: 0.55, unlocked: false, cost: 120 },
-    omega: { speed: 5.2, jump: -14.8, name: 'Omega Sovereign', powerLabel: 'OMEGA-FORCE', shield: true, magnetRange: 250, enemySlow: 0.65, unlocked: false, cost: 180 }
+    runner: { speed: 2.2, jump: -12.0, name: 'Cyber Agent', powerLabel: 'BALANCE', unlocked: true },
+    hopper: { speed: 2.1, jump: -14.0, name: 'Glitch Hopper', powerLabel: 'HIGH-JUMP', unlocked: true },
+    speedster: { speed: 2.9, jump: -11.5, name: 'Neon Dash', powerLabel: 'TURBO-SPEED', unlocked: true },
+    shadow: { speed: 2.35, jump: -15.2, name: 'Shadow Runner', powerLabel: 'ULTRA-LEAP', unlocked: false, cost: 15 },
+    overclock: { speed: 3.3, jump: -13.0, name: 'Overclocked', powerLabel: 'OVERDRIVE', unlocked: false, cost: 25 },
+    phantom: { speed: 2.4, jump: -12.6, name: 'Phase Phantom', powerLabel: 'PHASE-SHIELD', shield: true, unlocked: false, cost: 60 },
+    magnet: { speed: 2.45, jump: -12.8, name: 'Magnet Core', powerLabel: 'CRYSTAL-MAGNET', magnetRange: 210, unlocked: false, cost: 85 },
+    chrono: { speed: 2.5, jump: -14.4, name: 'Chrono Titan', powerLabel: 'CHRONO-SLOW', enemySlow: 0.55, unlocked: false, cost: 120 },
+    omega: { speed: 3.0, jump: -14.8, name: 'Omega Sovereign', powerLabel: 'OMEGA-FORCE', shield: true, magnetRange: 250, enemySlow: 0.65, unlocked: false, cost: 180 },
+    pulse: { speed: 3.15, jump: -14.6, name: 'Pulse Striker', powerLabel: 'PULSE-BURST', shield: true, unlocked: false, cost: 220 },
+    aegis: { speed: 2.55, jump: -14.5, name: 'Aegis Warden', powerLabel: 'AEGIS-CORE', shield: true, enemySlow: 0.5, unlocked: false, cost: 260 },
+    nova: { speed: 2.95, jump: -15.4, name: 'Nova Apex', powerLabel: 'NOVA-ASCENSION', shield: true, magnetRange: 280, enemySlow: 0.55, unlocked: false, cost: 320 }
 };
 
 function createTutorialLevel() {
@@ -1973,7 +2012,10 @@ const SHOP_ITEMS = [
     { key: 'phantom', cost: 60, cardId: 'buy-phantom', statusId: 'status-phantom' },
     { key: 'magnet', cost: 85, cardId: 'buy-magnet', statusId: 'status-magnet' },
     { key: 'chrono', cost: 120, cardId: 'buy-chrono', statusId: 'status-chrono' },
-    { key: 'omega', cost: 180, cardId: 'buy-omega', statusId: 'status-omega' }
+    { key: 'omega', cost: 180, cardId: 'buy-omega', statusId: 'status-omega' },
+    { key: 'pulse', cost: 220, cardId: 'buy-pulse', statusId: 'status-pulse' },
+    { key: 'aegis', cost: 260, cardId: 'buy-aegis', statusId: 'status-aegis' },
+    { key: 'nova', cost: 320, cardId: 'buy-nova', statusId: 'status-nova' }
 ];
 
 SHOP_ITEMS.forEach(item => {
@@ -2184,7 +2226,6 @@ function update() {
 
     player.x += player.vx;
 
-    // Linke Grenze der Kamera verhindert Zurückrennen
     const minAllowedX = cameraX + 12;
     if (player.x < minAllowedX) {
         player.x = minAllowedX;
@@ -2311,9 +2352,8 @@ function update() {
         if (pt.life <= 0) particles.splice(i, 1);
     }
 
-    // Langsames Vorwärts-Scrollen der Kamera + Folgen, wenn Spieler weiter vorn ist
-    const baseAutoScroll = (DEVICE_PROFILES[selectedDevice]?.autoScrollSpeed || 1.15);
-    const sectorBonus = isTutorialRun ? 0 : Math.min(0.65, currentWorldIndex * 0.04);
+    const baseAutoScroll = (DEVICE_PROFILES[selectedDevice]?.autoScrollSpeed || 0.95);
+    const sectorBonus = isTutorialRun ? 0 : Math.min(0.55, currentWorldIndex * 0.035);
     const maxCameraX = Math.max(0, level.goalX + 220 - canvas.width);
 
     cameraX = Math.min(maxCameraX, cameraX + baseAutoScroll + sectorBonus);
@@ -2322,7 +2362,6 @@ function update() {
         cameraX = Math.min(maxCameraX, player.x - canvas.width / 3);
     }
 
-    // Spieler darf nicht hinter die linke Kamerakante zurückfallen
     if (player.x < cameraX + 12) {
         player.x = cameraX + 12;
         if (player.vx < 0) player.vx = 0;
