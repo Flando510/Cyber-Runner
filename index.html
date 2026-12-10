@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CYBER RUNNER: Neon Protocol</title>
     <style>
         * {
@@ -56,7 +56,7 @@
             justify-content: flex-start;
             text-align: center;
             z-index: 10;
-            padding: calc(20px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom)) 14px;
+            padding: 20px 14px 36px 14px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
@@ -71,7 +71,7 @@
             display: none !important;
         }
         h1 {
-            font-size: clamp(26px, 7vw, 46px);
+            font-size: clamp(28px, 7vw, 46px);
             color: #ff007f;
             text-shadow: 0 0 20px rgba(255, 0, 127, 0.8), 2px 2px 0px #00ffff;
             margin-bottom: 4px;
@@ -94,13 +94,13 @@
             background: rgba(18, 12, 36, 0.96);
             border: 3px solid #00ffff;
             border-radius: 16px;
-            padding: 22px 18px;
+            padding: 24px 20px;
             width: 100%;
-            max-width: 560px;
+            max-width: 620px;
             box-shadow: 0 0 35px rgba(0, 255, 255, 0.35), 0 0 60px rgba(255, 0, 127, 0.2);
         }
         .auth-modal-box h2 {
-            font-size: clamp(19px, 5vw, 26px);
+            font-size: clamp(20px, 5vw, 28px);
             color: #00ffff;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -109,43 +109,51 @@
         .auth-modal-box p {
             font-size: 14px;
             color: #b8cde0;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
-        .device-picker-grid {
+        .device-section-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ff007f;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .device-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            margin-bottom: 16px;
-            width: 100%;
+            margin-bottom: 18px;
+            text-align: left;
         }
         .device-card {
-            background: rgba(12, 8, 26, 0.92);
+            background: rgba(12, 8, 26, 0.9);
             border: 2px solid #332255;
-            border-radius: 12px;
-            padding: 12px 10px;
+            border-radius: 10px;
+            padding: 11px 12px;
             cursor: pointer;
             transition: all 0.2s ease;
-            text-align: center;
         }
         .device-card:hover {
             border-color: #00ffff;
+            box-shadow: 0 0 14px rgba(0, 255, 255, 0.3);
         }
         .device-card.selected {
             border-color: #ff007f;
             background: rgba(45, 16, 56, 0.95);
             box-shadow: 0 0 18px rgba(255, 0, 127, 0.55);
         }
-        .device-card .dev-title {
-            font-size: 15px;
-            font-weight: bold;
+        .device-card h3 {
+            font-size: 14px;
             color: #ffffff;
-            display: block;
             margin-bottom: 3px;
         }
-        .device-card .dev-sub {
-            font-size: 11px;
-            color: #00ffff;
+        .device-card span {
+            font-size: 11.5px;
+            color: #9ab0c7;
             display: block;
+            line-height: 1.3;
         }
         .auth-input-row {
             display: flex;
@@ -317,7 +325,7 @@
         }
         #hud {
             position: absolute;
-            top: calc(10px + env(safe-area-inset-top));
+            top: 10px;
             left: 12px;
             right: 12px;
             display: flex;
@@ -334,7 +342,7 @@
         }
         #bottom-right-runner {
             position: fixed;
-            bottom: calc(10px + env(safe-area-inset-bottom));
+            bottom: 10px;
             right: 12px;
             background: rgba(12, 8, 26, 0.88);
             border: 1px solid #00ffff;
@@ -397,7 +405,7 @@
             position: fixed;
             left: 0;
             right: 0;
-            bottom: calc(14px + env(safe-area-inset-bottom));
+            bottom: 14px;
             padding: 0 16px;
             display: flex;
             justify-content: space-between;
@@ -415,8 +423,8 @@
             width: 64px;
             height: 64px;
             border-radius: 16px;
-            background: rgba(14, 10, 30, 0.76);
-            border: 2px solid rgba(0, 255, 255, 0.7);
+            background: rgba(14, 10, 30, 0.72);
+            border: 2px solid rgba(0, 255, 255, 0.65);
             color: #00ffff;
             font-size: 22px;
             font-weight: bold;
@@ -433,36 +441,64 @@
             transform: scale(0.95);
         }
         #touch-jump {
-            width: 86px;
+            width: 84px;
             height: 64px;
             font-size: 15px;
             letter-spacing: 1px;
-            border-color: rgba(255, 0, 127, 0.85);
+            border-color: rgba(255, 0, 127, 0.8);
             color: #ff66b2;
         }
 
-        /* iPhone 12 / Mobile Profil-Optimierung */
-        body.device-iphone12 .touch-btn {
-            width: 66px;
-            height: 66px;
-            border-radius: 18px;
+        /* Geräte-Profile: Automatische Anpassung */
+        body.device-phone .touch-btn {
+            width: 58px;
+            height: 58px;
+            font-size: 20px;
+            border-radius: 14px;
         }
-        body.device-iphone12 #touch-jump {
-            width: 90px;
-            height: 66px;
+        body.device-phone #touch-jump {
+            width: 78px;
+            height: 58px;
+            font-size: 14px;
         }
+        body.device-phone #hud {
+            font-size: 12px;
+            gap: 4px 10px;
+        }
+
+        body.device-tablet .touch-btn {
+            width: 78px;
+            height: 78px;
+            font-size: 26px;
+            border-radius: 20px;
+        }
+        body.device-tablet #touch-jump {
+            width: 108px;
+            height: 78px;
+            font-size: 17px;
+        }
+        body.device-tablet #hud {
+            font-size: 18px;
+        }
+
         body.device-pc #touch-controls {
+            display: none !important;
+        }
+        body.device-pc .controls-hint {
+            display: block !important;
+            color: #9ab0c7;
+        }
+
+        body:not(.device-pc) .controls-hint {
             display: none !important;
         }
 
         @media (max-width: 768px) {
+            .device-grid,
             .selection-grid,
             .shop-grid,
             .guide-grid {
                 grid-template-columns: 1fr;
-            }
-            .controls-hint {
-                display: none;
             }
             .cyber-btn {
                 width: 100%;
@@ -471,7 +507,7 @@
         }
     </style>
 </head>
-<body class="device-iphone12">
+<body>
 
 <div id="game-container">
     <div id="hud" class="hidden">
@@ -482,7 +518,7 @@
     </div>
 
     <div id="bottom-right-runner" class="hidden">
-        <span id="corner-device-badge">iPhone 12</span> • RUNNER: <span id="corner-runner-name">-</span>
+        RUNNER: <span id="corner-runner-name">-</span> • <span id="corner-device-label">PC</span>
     </div>
 
     <div id="login-screen" class="overlay">
@@ -490,30 +526,32 @@
         <div class="subtitle">NEON PROTOCOL</div>
 
         <div class="auth-modal-box">
-            <h2>GERÄT WÄHLEN & ANMELDEN</h2>
+            <h2>GERÄT & RUNNER WÄHLEN</h2>
             <p>
-                Wähle zuerst dein Gerät (wie im Vanguard-Startmenü) und gib deinen Account-Namen ein.
+                Wähle zuerst dein Gerät für automatische Anpassung und gib deinen Account-Namen ein.
             </p>
 
-            <div class="device-picker-grid" id="device-picker">
-                <div class="device-card selected" data-device="iphone12">
-                    <span class="dev-title">iPhone 12</span>
-                    <span class="dev-sub">Touch • iOS Safe-Area</span>
+            <div class="device-section-title">1. Gerät auswählen</div>
+            <div class="device-grid" id="device-select-grid">
+                <div class="device-card" data-device="iphone">
+                    <h3>📱 Handy — iPhone</h3>
+                    <span>Kompakte Touch-Buttons, iOS-Touch-Optimierung & Auto-Kamera</span>
                 </div>
-                <div class="device-card" data-device="mobile">
-                    <span class="dev-title">Smartphone</span>
-                    <span class="dev-sub">Touch • Hochformat</span>
+                <div class="device-card" data-device="samsung">
+                    <h3>📱 Handy — Samsung / Android</h3>
+                    <span>Kompakte Touch-Buttons, Android-Touch & Auto-Kamera</span>
                 </div>
                 <div class="device-card" data-device="tablet">
-                    <span class="dev-title">Tablet / iPad</span>
-                    <span class="dev-sub">Touch • Großes Display</span>
+                    <h3>📲 Tablet</h3>
+                    <span>Größere Touch-Steuerung, übersichtliches HUD & Auto-Kamera</span>
                 </div>
-                <div class="device-card" data-device="pc">
-                    <span class="dev-title">PC / Desktop</span>
-                    <span class="dev-sub">Tastatur • Breitbild</span>
+                <div class="device-card selected" data-device="pc">
+                    <h3>💻 PC / Laptop</h3>
+                    <span>Tastatur-Steuerung (A/D, Pfeile, Space) & Auto-Kamera</span>
                 </div>
             </div>
 
+            <div class="device-section-title">2. Account-Name</div>
             <div class="auth-input-row">
                 <input
                     type="text"
@@ -522,7 +560,7 @@
                     maxlength="16"
                     placeholder="Account-Name eingeben..."
                 />
-                <button class="cyber-btn login-btn" id="login-btn">ANMELDEN</button>
+                <button class="cyber-btn login-btn" id="login-btn">ANMELDEN & ANPASSEN</button>
             </div>
             <div class="error-msg" id="login-error"></div>
         </div>
@@ -535,31 +573,25 @@
 
         <div class="btn-group">
             <button class="cyber-btn" id="start-btn">MISSION STARTEN</button>
+            <button class="cyber-btn secondary-btn" id="change-device-btn">GERÄT WECHSELN</button>
             <button class="cyber-btn secondary-btn" id="how-to-play-btn">WIE SPIELT MAN</button>
             <button class="cyber-btn secondary-btn" id="leaderboard-btn">LEADERBOARD</button>
             <button class="cyber-btn secondary-btn" id="shop-btn">CRYSTAL SHOP</button>
-            <button class="cyber-btn secondary-btn" id="change-device-btn">GERÄT ÄNDERN</button>
             <button class="cyber-btn logout-btn" id="logout-btn">ABMELDEN</button>
         </div>
     </div>
 
     <div id="how-to-play-screen" class="overlay hidden">
         <h1>WIE SPIELT MAN</h1>
-        <p style="margin-bottom: 10px;">Touch-Buttons oder Tastatur • Charaktere, Monster & Hindernisse</p>
+        <p style="margin-bottom: 10px;">Geräte-Anpassung, Auto-Kamera (kein Zurückrennen), Charaktere & Monster</p>
 
         <div class="guide-grid">
             <div class="guide-card">
-                <h3>Charaktere & Powers</h3>
+                <h3>Kamera & Gerät</h3>
                 <ul>
-                    <li><b>Cyber Agent:</b> Ausgeglichene Werte.</li>
-                    <li><b>Glitch Hopper:</b> Hohe Sprünge.</li>
-                    <li><b>Neon Dash:</b> Etwas flotteres Lauftempo.</li>
-                    <li><b>Shadow Runner (15):</b> Ultra-Sprungkraft.</li>
-                    <li><b>Overclocked (25):</b> Hohes Speed-Tempo.</li>
-                    <li><b>Phase Phantom (60):</b> Startet mit Schutzschild.</li>
-                    <li><b>Magnet Core (85):</b> Zieht Kristalle an.</li>
-                    <li><b>Chrono Titan (120):</b> Verlangsamt Gegner + starker Sprung.</li>
-                    <li><b>Omega Sovereign (180):</b> Schild + Magnet + Top-Speed.</li>
+                    <li><b>Auto-Kamera:</b> Die Kamera fährt langsam nach rechts – du kannst nicht mehr zurückrennen!</li>
+                    <li><b>Geräte-Modus:</b> iPhone, Samsung, Tablet oder PC/Laptop passen Steuerung & Layout automatisch an.</li>
+                    <li><b>Sicherheit:</b> Bleib im Bild – wirst du links hinausgedrängt, kostet das Integrität.</li>
                 </ul>
             </div>
 
@@ -569,7 +601,7 @@
                     <li><b>Drohnen:</b> Fliegen/schweben in Wellen; spring von oben drauf, um sie zu zerstören.</li>
                     <li><b>Stachel-Läufer:</b> Patrouillieren am Boden; von oben besiegbar, seitliche Berührung kostet Integrität.</li>
                     <li><b>Panzer-Gegner (Tanks):</b> Stärkere Gegner in höheren Sektoren – brauchen <b>2 Treffer</b> von oben!</li>
-                    <li><b>Steuerung:</b> Handy-Buttons <b>◀ / ▶ / JUMP</b> oder <b>A/D / Pfeile / Space</b>.</li>
+                    <li><b>Steuerung:</b> Touch-Buttons <b>◀ / ▶ / JUMP</b> oder <b>A/D / Pfeile / Space</b>.</li>
                 </ul>
             </div>
 
@@ -718,7 +750,7 @@
         </div>
     </div>
 
-    <!-- Mobile Touch-Steuerung im Spiel -->
+    <!-- Touch-Steuerung im Spiel -->
     <div id="touch-controls" class="hidden">
         <div class="touch-pad-group">
             <button type="button" class="touch-btn" id="touch-left" aria-label="Links laufen">◀</button>
@@ -731,24 +763,85 @@
 </div>
 
 <div class="controls-hint">
-    Steuerung: <b>Pfeiltasten</b> oder <b>A / D</b> zum Laufen | <b>Leertaste / W / Pfeil hoch</b> zum Springen (auf dem Handy: Touch-Buttons unten)
+    Steuerung: <b>Pfeiltasten</b> oder <b>A / D</b> zum Laufen | <b>Leertaste / W / Pfeil hoch</b> zum Springen (Auto-Kamera läuft langsam nach rechts!)
 </div>
 
 <script>
 const ACTIVE_ACCOUNT_KEY = 'cyber_runner_active_account_v1';
 const ACCOUNTS_DATA_KEY = 'cyber_runner_accounts_data_v1';
 const LEADERBOARD_KEY = 'cyber_runner_leaderboard_v1';
-const SELECTED_DEVICE_KEY = 'cyber_runner_selected_device_v1';
+const DEVICE_PROFILE_KEY = 'cyber_runner_device_profile_v1';
 
 const DEVICE_PROFILES = {
-    iphone12: { label: 'iPhone 12', hasTouch: true, bodyClass: 'device-iphone12' },
-    mobile: { label: 'Smartphone', hasTouch: true, bodyClass: 'device-mobile' },
-    tablet: { label: 'Tablet / iPad', hasTouch: true, bodyClass: 'device-tablet' },
-    pc: { label: 'PC / Desktop', hasTouch: false, bodyClass: 'device-pc' }
+    iphone: {
+        id: 'iphone',
+        label: 'Handy (iPhone)',
+        bodyClass: 'device-phone',
+        touchEnabled: true,
+        autoScrollSpeed: 1.05
+    },
+    samsung: {
+        id: 'samsung',
+        label: 'Handy (Samsung)',
+        bodyClass: 'device-phone',
+        touchEnabled: true,
+        autoScrollSpeed: 1.05
+    },
+    tablet: {
+        id: 'tablet',
+        label: 'Tablet',
+        bodyClass: 'device-tablet',
+        touchEnabled: true,
+        autoScrollSpeed: 1.15
+    },
+    pc: {
+        id: 'pc',
+        label: 'PC / Laptop',
+        bodyClass: 'device-pc',
+        touchEnabled: false,
+        autoScrollSpeed: 1.25
+    }
 };
 
-let selectedDevice = localStorage.getItem(SELECTED_DEVICE_KEY) || 'iphone12';
-if (!DEVICE_PROFILES[selectedDevice]) selectedDevice = 'iphone12';
+function detectDefaultDevice() {
+    const saved = localStorage.getItem(DEVICE_PROFILE_KEY);
+    if (saved && DEVICE_PROFILES[saved]) return saved;
+
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPod/i.test(ua)) return 'iphone';
+    if (/Samsung|SM-|Android/i.test(ua) && !/Tablet/i.test(ua)) return 'samsung';
+    if (/iPad|Tablet/i.test(ua) || (navigator.maxTouchPoints > 1 && window.innerWidth >= 700)) return 'tablet';
+    return 'pc';
+}
+
+let selectedDevice = detectDefaultDevice();
+
+function applyDeviceProfile(deviceKey) {
+    if (!DEVICE_PROFILES[deviceKey]) deviceKey = 'pc';
+    selectedDevice = deviceKey;
+    localStorage.setItem(DEVICE_PROFILE_KEY, selectedDevice);
+
+    const profile = DEVICE_PROFILES[selectedDevice];
+    document.body.classList.remove('device-phone', 'device-tablet', 'device-pc');
+    document.body.classList.add(profile.bodyClass);
+
+    document.querySelectorAll('#device-select-grid .device-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.device === selectedDevice);
+    });
+
+    const devLabelEl = document.getElementById('corner-device-label');
+    if (devLabelEl) devLabelEl.innerText = profile.label;
+
+    if (gameState === 'PLAYING') {
+        setTouchControlsVisible(profile.touchEnabled);
+    } else {
+        setTouchControlsVisible(false);
+    }
+
+    if (activeAccountName && !document.getElementById('start-screen').classList.contains('hidden')) {
+        updateWelcomeStatusText();
+    }
+}
 
 let activeAccountName = localStorage.getItem(ACTIVE_ACCOUNT_KEY) || '';
 let totalCrystals = 0;
@@ -756,25 +849,6 @@ let bestSectorReached = 1;
 let tutorialCompletedForAccount = false;
 let isTutorialRun = false;
 let tutorialCrystalsCollected = 0;
-
-function applyDeviceProfile(deviceKey) {
-    selectedDevice = DEVICE_PROFILES[deviceKey] ? deviceKey : 'iphone12';
-    localStorage.setItem(SELECTED_DEVICE_KEY, selectedDevice);
-
-    document.body.classList.remove('device-iphone12', 'device-mobile', 'device-tablet', 'device-pc');
-    document.body.classList.add(DEVICE_PROFILES[selectedDevice].bodyClass);
-
-    document.querySelectorAll('#device-picker .device-card').forEach(card => {
-        card.classList.toggle('selected', card.dataset.device === selectedDevice);
-    });
-
-    const badge = document.getElementById('corner-device-badge');
-    if (badge) badge.innerText = DEVICE_PROFILES[selectedDevice].label;
-
-    if (gameState === 'PLAYING') {
-        setTouchControlsVisible(DEVICE_PROFILES[selectedDevice].hasTouch);
-    }
-}
 
 function loadAccountsData() {
     try {
@@ -919,7 +993,8 @@ function escapeHtml(str) {
 
 function setTouchControlsVisible(visible) {
     const tc = document.getElementById('touch-controls');
-    if (visible && DEVICE_PROFILES[selectedDevice].hasTouch) {
+    const allowed = Boolean(visible && DEVICE_PROFILES[selectedDevice]?.touchEnabled);
+    if (allowed) {
         tc.classList.remove('hidden');
     } else {
         tc.classList.add('hidden');
@@ -943,7 +1018,15 @@ function showLoginScreen() {
     document.getElementById('bottom-right-runner').classList.add('hidden');
     document.getElementById('device-name-input').value = activeAccountName || '';
     document.getElementById('login-error').innerText = '';
-    applyDeviceProfile(selectedDevice);
+}
+
+function updateWelcomeStatusText() {
+    const devLabel = DEVICE_PROFILES[selectedDevice]?.label || 'PC / Laptop';
+    const tutInfo = tutorialCompletedForAccount
+        ? 'Tutorial abgeschlossen • Nächster Start geht direkt in Sektor 1'
+        : 'Erster Start schaltet das einmalige Tutorial frei (Kristalle zählen dort nicht)';
+    document.getElementById('welcome-status-text').innerText =
+        `Angemeldet als ${activeAccountName} • Gerät: ${devLabel} • ${tutInfo}`;
 }
 
 function showMainMenuAfterLogin() {
@@ -952,13 +1035,8 @@ function showMainMenuAfterLogin() {
     document.getElementById('start-screen').classList.remove('hidden');
     document.getElementById('bottom-right-runner').classList.remove('hidden');
     document.getElementById('corner-runner-name').innerText = activeAccountName;
-    applyDeviceProfile(selectedDevice);
-
-    const tutInfo = tutorialCompletedForAccount
-        ? 'Tutorial abgeschlossen • Nächster Start geht direkt in Sektor 1'
-        : 'Erster Start schaltet das einmalige Tutorial frei (Kristalle zählen dort nicht)';
-    document.getElementById('welcome-status-text').innerText =
-        `Gerät: ${DEVICE_PROFILES[selectedDevice].label} • ${activeAccountName} • ${tutInfo}`;
+    document.getElementById('corner-device-label').innerText = DEVICE_PROFILES[selectedDevice]?.label || 'PC';
+    updateWelcomeStatusText();
 }
 
 function handleAccountLogin() {
@@ -1542,7 +1620,7 @@ function createTutorialLevel() {
             { x: 1950, y: GROUND_Y - 40 }
         ],
         hints: [
-            { x: 120, y: 260, text: '◀ / ▶ / JUMP oder A/D / Space: Laufen & Springen' },
+            { x: 120, y: 260, text: 'Steuerung nutzen & vorwärts laufen (kein Zurückrennen!)' },
             { x: 410, y: 260, text: 'Tutorial-Kristalle zählen NICHT für deinen Account!' },
             { x: 820, y: 260, text: 'Springe von OBEN auf Monster, um sie zu besiegen' },
             { x: 1240, y: 260, text: 'Bodenspikes & Hindernisse überspringen!' },
@@ -1747,19 +1825,6 @@ let touchState = { left: false, right: false, jump: false };
 let particles = [];
 let animTick = 0;
 
-document.querySelectorAll('#device-picker .device-card').forEach(card => {
-    card.addEventListener('click', () => {
-        initAudio();
-        applyDeviceProfile(card.dataset.device);
-    });
-});
-
-document.getElementById('change-device-btn').addEventListener('click', () => {
-    initAudio();
-    gameState = 'MENU';
-    showLoginScreen();
-});
-
 function bindTouchButton(btnId, stateKey) {
     const btn = document.getElementById(btnId);
     const press = (e) => {
@@ -1783,6 +1848,18 @@ function bindTouchButton(btnId, stateKey) {
 bindTouchButton('touch-left', 'left');
 bindTouchButton('touch-right', 'right');
 bindTouchButton('touch-jump', 'jump');
+
+document.querySelectorAll('#device-select-grid .device-card').forEach(card => {
+    card.addEventListener('click', () => {
+        initAudio();
+        applyDeviceProfile(card.dataset.device);
+    });
+});
+
+document.getElementById('change-device-btn').addEventListener('click', () => {
+    initAudio();
+    showLoginScreen();
+});
 
 document.getElementById('login-btn').addEventListener('click', () => {
     initAudio();
@@ -1976,7 +2053,7 @@ function setupPlayerAndStage(stageData) {
     document.getElementById('shop-screen').classList.add('hidden');
     document.getElementById('end-screen').classList.add('hidden');
     document.getElementById('hud').classList.remove('hidden');
-    setTouchControlsVisible(DEVICE_PROFILES[selectedDevice].hasTouch);
+    setTouchControlsVisible(true);
     updateHUD();
 }
 
@@ -2106,7 +2183,13 @@ function update() {
     if (player.vy > 14) player.vy = 14;
 
     player.x += player.vx;
-    if (player.x < 0) player.x = 0;
+
+    // Linke Grenze der Kamera verhindert Zurückrennen
+    const minAllowedX = cameraX + 12;
+    if (player.x < minAllowedX) {
+        player.x = minAllowedX;
+        if (player.vx < 0) player.vx = 0;
+    }
 
     for (let p of level.platforms) {
         if (checkAABB(player, p)) {
@@ -2131,4 +2214,270 @@ function update() {
                     spawnParticles(p.x + 16, p.y - 10, '#00ffff');
                 } else if (p.type === 'brick') {
                     playSound('glitch');
-                    spawnParticles(p.x + 16, p
+                    spawnParticles(p.x + 16, p.y + 16, '#7f00ff');
+                }
+            }
+        }
+    }
+
+    for (let obs of level.obstacles) {
+        if (obs.type === 'swing_blade') {
+            obs.y = obs.baseY + Math.sin((animTick + (obs.phase || 0) * 18) * 0.05) * 32;
+        }
+        const hitBox = {
+            x: obs.x + 4,
+            y: obs.y + 4,
+            w: Math.max(4, obs.w - 8),
+            h: Math.max(4, obs.h - 4)
+        };
+        if (checkAABB(player, hitBox)) {
+            hurtPlayer();
+        }
+    }
+
+    if (player.y > canvas.height + 50) {
+        lives--; playSound('hit'); updateHUD();
+        if (lives <= 0) { endGame(false); }
+        else { player.x = Math.max(60, cameraX + 60); player.y = 200; player.vx = 0; player.vy = 0; }
+    }
+
+    for (let i = level.crystals.length - 1; i >= 0; i--) {
+        let c = level.crystals[i];
+        if (player.magnetRange > 0) {
+            const dx = (player.x + player.w / 2) - (c.x + 12);
+            const dy = (player.y + player.h / 2) - (c.y + 12);
+            const dist = Math.hypot(dx, dy);
+            if (dist < player.magnetRange && dist > 1) {
+                c.x += (dx / dist) * 6.5;
+                c.y += (dy / dist) * 6.5;
+            }
+        }
+
+        if (checkAABB(player, { x: c.x, y: c.y, w: 24, h: 24 })) {
+            level.crystals.splice(i, 1);
+            collectCrystal();
+            spawnParticles(c.x + 12, c.y + 12, '#00ffff');
+        }
+    }
+
+    for (let i = level.enemies.length - 1; i >= 0; i--) {
+        let e = level.enemies[i];
+        const eW = e.w || 32;
+        const eH = e.h || 32;
+        let stepX = e.vx * player.enemySlow;
+        e.x += stepX;
+        if (e.type === 'drone') {
+            e.y = e.baseY + Math.sin((animTick + e.phase * 20) * 0.06) * 14;
+        }
+
+        let onGround = false, hitWall = false;
+        const eBox = { x: e.x, y: e.y, w: eW, h: eH };
+        const frontCheck = { x: stepX > 0 ? e.x + eW : e.x - 4, y: e.y + eH + 2, w: 4, h: 4 };
+
+        for (let p of level.platforms) {
+            if (checkAABB(eBox, p)) hitWall = true;
+            if (checkAABB(frontCheck, p)) onGround = true;
+        }
+
+        if (e.type !== 'drone' && (hitWall || !onGround)) {
+            e.vx *= -1;
+            e.x += e.vx * 2;
+        } else if (e.type === 'drone' && hitWall) {
+            e.vx *= -1;
+            e.x += e.vx * 2;
+        }
+
+        if (checkAABB(player, eBox)) {
+            if (player.vy > 0 && player.y + player.h - player.vy <= e.y + 15) {
+                e.hp = (e.hp || 1) - 1;
+                player.vy = -8.5;
+                playSound('glitch');
+                spawnParticles(e.x + eW / 2, e.y + eH / 2, level.enemyMain || '#ff0055');
+                if (e.hp <= 0) {
+                    level.enemies.splice(i, 1);
+                    if (!isTutorialRun) {
+                        totalCrystals += (e.type === 'tank' ? 4 : 2);
+                        persistCurrentAccountState();
+                    }
+                    updateHUD();
+                }
+            } else { hurtPlayer(); }
+        }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        let pt = particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.25; pt.life--;
+        if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    // Langsames Vorwärts-Scrollen der Kamera + Folgen, wenn Spieler weiter vorn ist
+    const baseAutoScroll = (DEVICE_PROFILES[selectedDevice]?.autoScrollSpeed || 1.15);
+    const sectorBonus = isTutorialRun ? 0 : Math.min(0.65, currentWorldIndex * 0.04);
+    const maxCameraX = Math.max(0, level.goalX + 220 - canvas.width);
+
+    cameraX = Math.min(maxCameraX, cameraX + baseAutoScroll + sectorBonus);
+
+    if (player.x > cameraX + canvas.width / 3) {
+        cameraX = Math.min(maxCameraX, player.x - canvas.width / 3);
+    }
+
+    // Spieler darf nicht hinter die linke Kamerakante zurückfallen
+    if (player.x < cameraX + 12) {
+        player.x = cameraX + 12;
+        if (player.vx < 0) player.vx = 0;
+    }
+
+    if (player.x >= level.goalX) {
+        if (isTutorialRun) {
+            playSound('win');
+            tutorialCompletedForAccount = true;
+            isTutorialRun = false;
+            currentWorldIndex = 0;
+            bestSectorReached = Math.max(bestSectorReached, 1);
+            persistCurrentAccountState();
+            recordScoreToLeaderboard(totalCrystals, bestSectorReached);
+            startLevel(currentWorldIndex);
+        } else if (currentWorldIndex < WORLDS.length - 1) {
+            playSound('win');
+            currentWorldIndex++;
+            bestSectorReached = Math.max(bestSectorReached, currentWorldIndex + 1);
+            persistCurrentAccountState();
+            recordScoreToLeaderboard(totalCrystals, bestSectorReached);
+            startLevel(currentWorldIndex);
+        } else {
+            endGame(true);
+        }
+    }
+}
+
+function draw() {
+    if (gameState !== 'PLAYING') {
+        ctx.fillStyle = '#080514';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return;
+    }
+
+    drawWorldBackground(
+        ctx,
+        level.design || 'skyline',
+        level.bg || '#080514',
+        cameraX,
+        canvas.width,
+        canvas.height
+    );
+
+    ctx.save();
+    ctx.translate(-Math.floor(cameraX), 0);
+
+    if (Array.isArray(level.hints)) {
+        ctx.font = 'bold 16px "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        for (let h of level.hints) {
+            if (h.x + 420 < cameraX || h.x > cameraX + canvas.width) continue;
+            ctx.fillStyle = 'rgba(10, 25, 35, 0.85)';
+            ctx.fillRect(h.x - 10, h.y - 24, 410, 34);
+            ctx.strokeStyle = '#39ff14';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(h.x - 10, h.y - 24, 410, 34);
+            ctx.fillStyle = '#39ff14';
+            ctx.fillText(h.text, h.x, h.y - 2);
+        }
+    }
+
+    for (let p of level.platforms) {
+        if (p.x + p.w < cameraX || p.x > cameraX + canvas.width) continue;
+        if (p.type === 'ground') {
+            const tex = textures[level.groundTex] || textures['ground_s0'];
+            const drawStartX = Math.max(p.x, Math.floor(cameraX / 32) * 32);
+            const drawEndX = Math.min(p.x + p.w, cameraX + canvas.width + 32);
+            for (let x = drawStartX; x < drawEndX; x += 32) {
+                for (let y = p.y; y < p.y + p.h; y += 32) {
+                    ctx.drawImage(tex, x, y);
+                }
+            }
+        } else if (p.type === 'pipe') {
+            ctx.drawImage(textures['pipe'], p.x, p.y, p.w, p.h);
+        } else {
+            const tex = textures[p.type] || textures['brick'];
+            for (let x = p.x; x < p.x + p.w; x += 32) {
+                ctx.drawImage(tex, x, p.y);
+            }
+        }
+    }
+
+    for (let obs of level.obstacles) {
+        if (obs.x + obs.w < cameraX || obs.x > cameraX + canvas.width) continue;
+        if (obs.type === 'floor_spike') {
+            for (let sx = obs.x; sx < obs.x + obs.w; sx += 32) {
+                ctx.drawImage(textures['floor_spike'], sx, obs.y);
+            }
+        } else if (obs.type === 'double_spike') {
+            ctx.drawImage(textures['double_spike'], obs.x, obs.y, obs.w, obs.h);
+        } else if (obs.type === 'laser_bar') {
+            ctx.drawImage(textures['laser_bar'], obs.x, obs.y, obs.w, obs.h);
+        } else if (obs.type === 'shock_bumper') {
+            ctx.drawImage(textures['shock_bumper'], obs.x, obs.y, obs.w, obs.h);
+        } else if (obs.type === 'hazard_pit') {
+            for (let hx = obs.x; hx < obs.x + obs.w; hx += 32) {
+                ctx.drawImage(textures['hazard_pit'], hx, obs.y);
+            }
+        } else if (obs.type === 'swing_blade') {
+            ctx.drawImage(textures['swing_blade'], obs.x, obs.y, obs.w, obs.h);
+        }
+    }
+
+    ctx.drawImage(textures['portal'], level.goalX, GROUND_Y - 160);
+
+    for (let c of level.crystals) {
+        if (c.x + 24 < cameraX || c.x > cameraX + canvas.width) continue;
+        ctx.drawImage(textures['crystal'], c.x, c.y);
+    }
+
+    for (let e of level.enemies) {
+        const eW = e.w || 32;
+        if (e.x + eW < cameraX || e.x > cameraX + canvas.width) continue;
+        drawEnemySprite(ctx, e, level.enemyMain || '#ff0055', level.enemySub || '#00ffff');
+    }
+
+    if (player.invulnerable % 10 < 5) {
+        drawPlayerSprite(
+            ctx,
+            player.x,
+            player.y,
+            player.w,
+            player.h,
+            selectedChar,
+            player.facingRight,
+            player.walkFrame,
+            player.hasShield
+        );
+    }
+
+    for (let pt of particles) {
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 5, 5);
+    }
+
+    ctx.restore();
+}
+
+function gameLoop() {
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+generateAllTextures();
+applyDeviceProfile(selectedDevice);
+renderLeaderboard();
+if (activeAccountName) {
+    applyAccountState(activeAccountName);
+    showMainMenuAfterLogin();
+} else {
+    showLoginScreen();
+}
+gameLoop();
+</script>
+</body>
+</html>
